@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAT Practice App</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Auth Screens -->
+    <!-- Login Screen -->
+    <div id="login" class="screen">
+      <h1>SAT Practice App</h1>
+      <div class="auth-container">
+        <h2>Login</h2>
+        <form id="login-form">
+          <div class="form-group">
+            <label for="login-username">Username</label>
+            <input type="text" id="login-username" required>
+          </div>
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" required>
+            <button type="button" id="toggle-login-password" class="toggle-password">Show</button>
+          </div>
+          <button type="submit" class="auth-btn">Login</button>
+          <p class="auth-switch">Don't have an account? <a href="#" id="show-signup">Sign Up</a></p>
+        </form>
+        <div id="login-error" class="error-message hidden"></div>
+      </div>
+    </div>
+
+    <!-- Signup Screen -->
+    <div id="signup" class="screen hidden">
+      <h1>SAT Practice App</h1>
+      <div class="auth-container">
+        <h2>Sign Up</h2>
+        <form id="signup-form">
+          <div class="form-group">
+            <label for="signup-username">Username</label>
+            <input type="text" id="signup-username" required>
+          </div>
+          <div class="form-group">
+            <label for="signup-password">Password</label>
+            <input type="password" id="signup-password" required>
+            <button type="button" id="toggle-signup-password" class="toggle-password">Show</button>
+          </div>
+          <div class="form-group">
+            <label for="signup-confirm">Confirm Password</label>
+            <input type="password" id="signup-confirm" required>
+          </div>
+          <div id="password-validation" class="validation-checklist">
+            <div class="validation-item" data-rule="length">✓ At least 8 characters</div>
+            <div class="validation-item" data-rule="uppercase">✓ At least 1 uppercase letter</div>
+            <div class="validation-item" data-rule="lowercase">✓ At least 1 lowercase letter</div>
+            <div class="validation-item" data-rule="number">✓ At least 1 number</div>
+            <div class="validation-item" data-rule="special">✓ At least 1 special character (!@#$%^&*)</div>
+            <div class="validation-item" data-rule="match">✓ Passwords match</div>
+          </div>
+          <button type="submit" class="auth-btn" id="signup-submit-btn" disabled>Sign Up</button>
+          <p class="auth-switch">Already have an account? <a href="#" id="show-login">Login</a></p>
+        </form>
+        <div id="signup-error" class="error-message hidden"></div>
+      </div>
+    </div>
+
+    <!-- Loading Screen -->
+    <div id="loading" class="screen hidden">
+      <h1>Loading Questions...</h1>
+      <p>Please wait while we fetch the latest questions.</p>
+    </div>
+    <!-- Home Screen -->
+    <div id="home" class="screen hidden">
+      <div class="header">
+        <span id="user-info">Welcome, <span id="username-display"></span></span>
+        <button id="logout-btn">Logout</button>
+      </div>
+      <h1>SAT Practice App</h1>
+      <div class="mode-selection">
+        <button id="standard-mode">Standard Practice</button>
+        <button id="quick-mode">Quick Practice (10 Questions)</button>
+      </div>
+      <div id="standard-options" class="hidden">
+        <label for="section">Section:</label>
+        <select id="section">
+          <option value="Math">Math</option>
+          <option value="ELA">ELA</option>
+        </select>
+        <label for="timed">Timed:</label>
+        <input type="checkbox" id="timed" checked>
+      </div>
+      <button id="start-practice">Start Practice</button>
+    </div>
+
+    <!-- Practice Screen -->
+    <div id="practice" class="screen hidden">
+      <button id="back-home" class="back-home-btn">Back to Home</button>
+      <div id="question-number" class="question-number"></div>
+      <div class="progress-bar">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+      <div id="timer" class="timer">Time: <span id="time-left">60</span>s</div>
+      <div id="question-container" class="question-card">
+        <p id="question-text"></p>
+        <div id="choices">
+          <button class="choice" data-index="0"></button>
+          <button class="choice" data-index="1"></button>
+          <button class="choice" data-index="2"></button>
+          <button class="choice" data-index="3"></button>
+        </div>
+        <div class="controls">
+          <button id="prev-question" disabled>Previous Question</button>
+          <button id="submit-answer">Submit Answer</button>
+          <button id="skip-question">Skip Question</button>
+        </div>
+      </div>
+      <div id="feedback" class="hidden">
+        <p id="result-text"></p>
+        <button id="view-quick">View Quick Explanation</button>
+        <button id="view-detailed">View Detailed Explanation</button>
+        <div id="explanation" class="hidden">
+          <p id="explanation-text"></p>
+        </div>
+        <div class="nav-controls">
+          <button id="next-question">Next Question</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Results Screen -->
+    <div id="results" class="screen hidden">
+      <h2>Practice Results</h2>
+      <div class="stats">
+        <p>Total Score: <span id="total-score"></span></p>
+        <p>Math Score: <span id="math-score"></span></p>
+        <p>ELA Score: <span id="ela-score"></span></p>
+        <p>Accuracy: <span id="accuracy"></span>%</p>
+        <p>Time Taken: <span id="time-taken"></span></p>
+      </div>
+      <button id="restart">Practice Again</button>
+    </div>
+
+    <!-- Modal for Submit Validation -->
+    <!--<div id="submit-modal" class="modal hidden" role="dialog" aria-labelledby="modal-title" aria-describedby="modal-message">
+      <div class="modal-overlay"></div>
+      <div class="modal-content">
+        <h3 id="modal-title">Warning</h3>
+        <p id="modal-message">Please select an answer before submitting.</p>
+        <button id="modal-dismiss">OK</button>
+      </div>
+    </div>
+  </div>-->
+  <script src="data/questions.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
